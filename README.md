@@ -14,6 +14,12 @@ Página separada de captação em 3 passos: objetivo (carro, moto, imóvel, patr
 - Link direto com a opção já marcada: `/simulador?tipo=imovel` (também `carro`, `moto`, `patrimonio`) — útil em anúncios.
 - Para gravar os leads num CRM ou planilha, preencha `LEAD_WEBHOOK` em `simulador/simulador.js`.
 
+## Simulador 2 (`/simulador-2`)
+Variação em página única, no estilo "texto + vídeo + formulário ao lado": objetivo em caixinhas, valor do crédito e parcela que cabe no mês em listas, depois nome, WhatsApp e cidade. Reaproveita a base visual de `simulador/simulador.css`.
+- Também aceita `?tipo=imovel|carro|moto|patrimonio`.
+- Dispara o mesmo evento `lead_simulador`, com `variante: "simulador-2"`, para comparar as duas versões no GTM.
+- Webhook opcional: `LEAD_WEBHOOK` em `simulador-2/simulador-2.js`.
+
 ## Rodar localmente
 ```bash
 python3 -m http.server 4321
