@@ -14,7 +14,7 @@
   align-items: start;
 }
 .hero2__copy { grid-area: copy; display: grid; gap: 18px; align-content: start; padding-top: 8px; }
-.hero2__video { grid-area: video; display: grid; gap: 14px; }
+.hero2__video { grid-area: video; display: grid; gap: 14px; align-content: start; }
 .hero2__form { grid-area: form; position: sticky; top: 20px; }
 
 /* Texto */
@@ -87,6 +87,26 @@
 /* Enviado */
 .fdone { display: grid; gap: 10px; text-align: center; justify-items: center; animation: stepin .5s var(--ease); }
 .fdone h2 { font-size: 30px; }
+
+/* Desktop: formulário mais largo e com a mesma altura da coluna da esquerda (texto + vídeo) */
+@media (min-width: 981px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr) minmax(420px, 500px); gap: 28px 48px; align-items: stretch; }
+  .hero2__form { position: static; display: flex; }
+  .fcard { flex: 1; display: flex; flex-direction: column; }
+  .fcard__body { flex: 1; gap: 18px; align-content: space-between; }
+  .fdone { flex: 1; align-content: center; }
+  .fcard__head h2 { font-size: 29px; }
+  .fcard__head p { font-size: 15px; }
+  .tiles { gap: 10px; }
+  .tile__in { gap: 8px; padding: 20px 4px 16px; border-radius: 18px; }
+  .tile__in svg { width: 36px; height: 36px; }
+  .tile__in b { font-size: 15px; }
+  .s2 .field input, .s2 .field select { height: 56px; font-size: 16.5px; }
+}
+
+@media (min-width: 981px) and (max-width: 1180px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr) minmax(400px, 440px); gap: 28px 36px; }
+}
 
 /* Tablet e celular */
 @media (max-width: 980px) {
