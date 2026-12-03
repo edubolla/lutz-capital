@@ -22,6 +22,28 @@
   });
 
   const form = $("#sim2");
+
+  // CTAs das seções: rolam até o formulário do topo e destacam o cartão
+  const goToForm = (e) => {
+    e.preventDefault();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.classList.remove("is-pulse");
+    void form.offsetWidth;
+    form.classList.add("is-pulse");
+    const first = $('input[name="tipo"]:checked') ? form.elements.credito : $('input[name="tipo"]');
+    if (first && !$("[data-form-body]").hidden) setTimeout(() => first.focus({ preventScroll: true }), 700);
+  };
+  $$("[data-to-form]").forEach((a) => a.addEventListener("click", goToForm));
+
+  // Botão fixo no celular: aparece quando o formulário sai da tela
+  const dock = $("[data-dock]");
+  if (dock && "IntersectionObserver" in window) {
+    let pastForm = false, nearFinal = false;
+    const update = () => dock.classList.toggle("is-on", pastForm && !nearFinal);
+    new IntersectionObserver(([en]) => { pastForm = !en.isIntersecting && en.boundingClientRect.top < 0; update(); }).observe(form);
+    // esconde perto do CTA final para não cobrir o botão dele
+    new IntersectionObserver(([en]) => { nearFinal = en.isIntersecting; update(); }).observe($(".final"));
+  }
   const val = (name) => {
     const el = form.elements[name];
     return (el && el.value) || "";
