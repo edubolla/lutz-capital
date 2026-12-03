@@ -17,7 +17,9 @@ Página separada de captação em 3 passos: objetivo (carro, moto, imóvel, patr
 ## Simulador 2 (`/simulador-2`)
 Variação em página única, no estilo "texto + vídeo + formulário ao lado": objetivo em caixinhas, valor do crédito e parcela que cabe no mês em listas, depois nome, WhatsApp e cidade. Reaproveita a base visual de `simulador/simulador.css`.
 - Também aceita `?tipo=imovel|carro|moto|patrimonio`.
-- Dispara o mesmo evento `lead_simulador`, com `variante: "simulador-2"`, para comparar as duas versões no GTM.
+- Dispara o mesmo evento `lead_simulador`, com `variante: "simulador-2"` (formulário do topo) ou `"simulador-2-rodape"` (formulário reduzido da última chamada), para comparar no GTM.
+- O formulário reduzido pede só nome, WhatsApp e cidade; se a pessoa já marcou algo no topo, isso entra na mensagem.
+- O WhatsApp da Lutz aparece só no rodapé.
 - Webhook opcional: `LEAD_WEBHOOK` em `simulador-2/simulador-2.js`.
 
 ## Rodar localmente

@@ -2,7 +2,6 @@
    Usa a base de /simulador/simulador.css (cores, fundo, botões, campos). */
 
 .s2 .top { width: min(1200px, 100% - 40px); }
-.s2 .foot { width: min(1200px, 100% - 40px); }
 
 /* Layout */
 .hero2 {
@@ -118,7 +117,7 @@
   .proof { text-align: center; }
 }
 @media (max-width: 640px) {
-  .s2 .top, .hero2, .s2 .foot { width: calc(100% - 28px); }
+  .s2 .top, .hero2 { width: calc(100% - 28px); }
   .hero2 { padding-top: 4px; }
   .hero2 h1 { font-size: 34px; }
   .lead { font-size: 16px; }
@@ -202,10 +201,26 @@
 .faq2__list details[open] summary::after { transform: rotate(45deg); }
 .faq2__list details p { padding: 0 22px 20px; color: var(--muted); font-size: 15.5px; }
 
-/* CTA final */
-.final { position: relative; display: grid; gap: 16px; justify-items: center; text-align: center; padding: clamp(44px, 6vw, 80px) clamp(22px, 5vw, 64px); border-radius: 32px; overflow: hidden; background: radial-gradient(80% 120% at 50% 0%, rgba(61,99,255,.45), rgba(24,62,235,.12) 55%, rgba(8,12,26,.9)); border: 1px solid rgba(138,162,255,.35); box-shadow: 0 50px 140px -60px rgba(24,62,235,.8); }
-.final .lead { margin-bottom: 8px; }
-.final .ticks { justify-content: center; margin-top: 8px; }
+/* Última chamada com formulário reduzido */
+.last { overflow: hidden; background: radial-gradient(60% 70% at 78% 50%, rgba(61,99,255,.28), transparent 70%), linear-gradient(180deg, rgba(8,12,26,0), rgba(14,20,40,.6)); border-top: 1px solid var(--line); }
+.last__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.last__copy { display: grid; gap: 16px; justify-items: start; }
+.last__copy h2 { font-size: clamp(32px, 4vw, 52px); }
+.last__copy .ticks { margin-top: 6px; }
+.mini { display: flex; flex-direction: column; }
+.mini .fcard__body { gap: 14px; }
+.mini .fdone { flex: 1; align-content: center; }
+
+/* Rodapé */
+.foot2 { width: 100%; display: grid; justify-items: center; gap: 14px; padding: 48px 20px calc(36px + env(safe-area-inset-bottom)); text-align: center; background: rgba(4,6,12,.85); border-top: 1px solid var(--line); }
+.foot2__logo img { height: 22px; width: auto; }
+.foot2__wa { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.35); transition: background .2s, border-color .2s, transform .25s var(--ease); }
+.foot2__wa:hover { background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.6); transform: translateY(-2px); }
+.foot2__wa svg { width: 30px; height: 30px; flex: none; fill: #22c55e; }
+.foot2__wa span { display: grid; text-align: left; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.foot2__wa b { color: var(--text); font-size: 15px; font-weight: 600; }
+.foot2__legal { max-width: 720px; font-size: 12px; color: #5f6a86; }
+.foot2__copy { font-size: 12.5px; color: #6f7a96; }
 
 /* Destaque do formulário ao chegar por um CTA */
 .fcard { scroll-margin-top: 16px; }
@@ -223,7 +238,10 @@
   .about2, .faq2 { grid-template-columns: minmax(0, 1fr); }
   .about2__photo { max-width: 460px; width: 100%; justify-self: center; aspect-ratio: 4 / 4.4; }
   .faq2 .sec__head { position: static; }
-  .s2 .foot { padding-bottom: 96px; }
+  .foot2 { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .last__grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+  .last__copy { justify-items: center; text-align: center; }
+  .last__copy .ticks { justify-content: center; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 28px); }
